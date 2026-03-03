@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Point | Premium Tech Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Google Maps Places API (Replace YOUR_API_KEY with actual key for prod) -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places"></script>
+</head>
+
+<body>
+    <!-- Dew Drops Background -->
+    <div id="dew-drops-container"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-outline" id="cursorOutline"></div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div class="top-bar-left" style="display: flex; gap: 20px; align-items: center;">
+                <span id="digitalClock" style="font-weight: bold; color: red; min-width: 150px;"></span>
+                <span class="divider" style="border-left: 1px solid #ccc; height: 15px;"></span>
+                <a href="#" id="navGuidelineTrigger"
+                    style="background-color: #28a745; color: white; padding: 6px 15px; border-radius: 20px; font-weight: bold; display: flex; align-items: center; gap: 8px; box-shadow: 0 0 10px rgba(40, 167, 69, 0.5); border: 2px solid white; animation: pulse-green 2s infinite;">
+                    <i class="fa-solid fa-route" style="font-size: 1.1em;"></i>
+                    Navigation Guideline
+                </a>
+            </div>
+            <div class="top-bar-right">
+                <a href="#" id="receiptGeneratorTrigger" style="color: red; font-weight: bold;"><i
+                        class="fa-solid fa-file-invoice"></i> Receipt Gen</a>
+                <a href="#" id="currencyConverterTrigger" style="color: #007bff; font-weight: bold;"><i
+                        class="fa-solid fa-calculator"></i> Currency Converter</a>
+                <a href="#about" style="color: #9b59b6; font-weight: bold;"><i class="fa-solid fa-circle-info"></i>
+                    About Us</a>
+                <a href="https://wa.me/96893879843" target="_blank" style="color: #25D366; font-weight: bold;"><i
+                        class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <div class="dropdown email-dropdown">
+                    <a href="#" style="color: #EA4335; font-weight: bold;"><i class="fa-solid fa-envelope"></i> Email <i
+                            class="fa-solid fa-chevron-down" style="font-size: 0.8em; margin-left: 2px;"></i></a>
+                    <div class="dropdown-content">
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=computerpoint128@gmail.com"
+                            target="_blank" style="color: #EA4335;"><i class="fa-brands fa-google"></i> Gmail</a>
+                        <a href="https://outlook.live.com/mail/0/deeplink/compose?to=computerpoint128@gmail.com"
+                            target="_blank" style="color: #0078D4;"><i class="fa-brands fa-windows"></i> Outlook</a>
+                        <a href="https://compose.mail.yahoo.com/?to=computerpoint128@gmail.com" target="_blank"
+                            style="color: #430297;"><i class="fa-brands fa-yahoo"></i> Yahoo</a>
+                        <a href="mailto:computerpoint128@gmail.com" target="_blank" style="color: #0078D4;"><i
+                                class="fa-regular fa-envelope"></i> Hotmail</a>
+                    </div>
+                </div>
+                <a href="#" id="trackOrderTrigger" style="color: #17a2b8; font-weight: bold;"><i
+                        class="fa-solid fa-truck-fast"></i> Track Order</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="logo.png" alt="Computer Point Logo">
+                </a>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for products, brands and more...">
+                <button type="button" id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            <div class="header-actions">
+                <button class="hamburger-menu" id="mobileMenuTrigger" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="action-item" id="loginTrigger">
+                    <i class="fa-regular fa-user" id="loginIcon"></i>
+                    <span id="loginText">Customer Login</span>
+                </div>
+                <div class="cart-and-track-wrapper">
+                    <div class="action-item cart-trigger" id="cartTrigger">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="badge" id="cartBadge">0</span>
+                        <span>Cart</span>
+                    </div>
+                    <button id="adminOnlineOrdersBtn" class="online-orders-counter" style="display: none;">
+                        <i class="fa-solid fa-users-viewfinder"></i> Online Orders: <span
+                            id="onlineOrdersCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="main-nav">
+        <div class="container nav-inner">
+            <a href="#" class="active">Laptops</a>
+            <a href="#">Desktops</a>
+            <a href="#">PC Components</a>
+            <a href="#">Monitors</a>
+            <a href="#">Accessories</a>
+            <a href="#">Repair Services</a>
+            <a href="#">Enterprise Servers</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-slider">
+            <div class="hero-slide active"
+                style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('premium_computing.png')">
+                <div class="container hero-content">
+                    <h1>Next-Gen Computing</h1>
+                    <p>Experience the future of power and performance with our latest workstation series.</p>
+                    <a href="#" class="btn-primary-hero">Explore Now</a>
+                </div>
+            </div>
+            <div class="hero-slide"
+                style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('laptops-tabs.png')">
+                <div class="container hero-content">
+                    <h1>Mobility Redefined</h1>
+                    <p>Thin, light, and incredibly powerful. Perfect for the professional on the move.</p>
+                    <a href="#" class="btn-primary-hero">Shop Laptops</a>
+                </div>
+            </div>
+            <div class="hero-slide"
+                style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('enterprise_servers.png')">
+                <div class="container hero-content">
+                    <h1>Enterprise Solutions</h1>
+                    <p>Scalable infrastructure to power your business growth and data security.</p>
+                    <a href="#" class="btn-primary-hero">View Servers</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-nav">
+            <span class="hero-dot active"></span>
+            <span class="hero-dot"></span>
+            <span class="hero-dot"></span>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <div class="container page-layout">
+
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="filter-group">
+                <h3>Categories</h3>
+                <ul>
+                    <li><label><input type="checkbox" class="category-checkbox" value="Lap Tops"> Lap Tops</label></li>
+                    <li><label><input type="checkbox" class="category-checkbox" value="Tablets"> Tablets</label></li>
+                    <li><label><input type="checkbox" class="category-checkbox" value="Surface Books"> Surface
+                            Books</label></li>
+                    <li><label><input type="checkbox" class="category-checkbox" value="Services"> Services</label></li>
+                    <li><label><input type="checkbox" class="category-checkbox" value="Others"> Others</label></li>
+                </ul>
+            </div>
+            <div class="filter-group">
+                <h3>Brands</h3>
+                <ul>
+                    <li><label><input type="checkbox" class="brand-checkbox" value="Apple"> Apple</label></li>
+                    <li><label><input type="checkbox" class="brand-checkbox" value="Dell"> Dell</label></li>
+                    <li><label><input type="checkbox" class="brand-checkbox" value="HP"> HP</label></li>
+                    <li><label><input type="checkbox" class="brand-checkbox" value="Lenovo"> Lenovo</label></li>
+                    <li><label><input type="checkbox" class="brand-checkbox" value="Microsoft"> Microsoft</label></li>
+                </ul>
+            </div>
+            <div class="filter-group">
+                <h3>Price Range</h3>
+                <div class="price-inputs">
+                    <input type="number" id="minPrice" placeholder="Min" class="price-input">
+                    <span> - </span>
+                    <input type="number" id="maxPrice" placeholder="Max" class="price-input">
+                </div>
+                <button id="btnApplyFilter" class="btn-apply btn-full">Apply Filter</button>
+            </div>
+        </aside>
+
+        <!-- Product Grid Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h2>Featured Products & Services</h2>
+                <div class="sort-by">
+                    <label for="sortProducts">Sort By:</label>
+                    <select id="sortProducts">
+                        <option value="alpha">Alphabetical (A-Z)</option>
+                        <option value="default">Recommended</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be injected by JS -->
+            </div>
+
+            <!-- Pagination Controls -->
+            <div class="pagination-container" id="paginationContainer">
+                <button id="prevPage" class="btn-page" disabled><i class="fa-solid fa-chevron-left"></i> Prev</button>
+                <div id="pageNumbers" class="page-numbers">
+                    <!-- Page numbers injected via JS -->
+                </div>
+                <button id="nextPage" class="btn-page">Next <i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-inner">
+            <div class="footer-col">
+                <img src="logo.png" alt="Computer Point Logo" style="height: 50px; margin-bottom: 20px;">
+                <p>Engineering exceptional technological experiences through premium hardware sales and precision repair
+                    services.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Information</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Delivery Information</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Site Map</a></li>
+                </ul>
+            </div>
+            <div class="footer-col" style="padding-bottom: 30px;">
+                <h4>Contact Info</h4>
+                <p>
+                    <a href="https://wa.me/96893879843" target="_blank"
+                        style="color: inherit; text-decoration: none; transition: color 0.3s;"
+                        onmouseover="this.style.color='#25D366'" onmouseout="this.style.color='inherit'">
+                        <i class="fa-brands fa-whatsapp"
+                            style="color: #25D366; font-size: 1.2rem; margin-right: 5px;"></i>
+                        +96893879843
+                    </a>
+                </p>
+                <p>
+                    <a href="mailto:computerpoint128@gmail.com"
+                        style="color: inherit; text-decoration: none; transition: color 0.3s;"
+                        onmouseover="this.style.color='#EA4335'" onmouseout="this.style.color='inherit'">
+                        <i class="fa-solid fa-envelope"
+                            style="color: #EA4335; font-size: 1.2rem; margin-right: 5px;"></i>
+                        computerpoint128@gmail.com
+                    </a>
+                </p>
+                <p><i class="fa-solid fa-location-dot"></i> HGR+FPH Near K.M Trading, Ruwi, Muscat 112, Oman</p>
+                <a href="#" id="footerNavTrigger" class="btn-primary"
+                    style="display:inline-block; margin-top: 15px; padding: 12px 20px; text-decoration: none; border-radius: 8px; font-weight: bold; background-color: #28a745; color: white; box-shadow: 0 4px 15px rgba(40,167,69,0.4); border: 2px solid #28a745; animation: pulse-green 2s infinite;">
+                    <i class="fa-solid fa-route" style="font-size: 1.1em; margin-right: 5px;"></i> Get Navigation
+                    Guideline
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Computer Point. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal-content side-modal">
+            <div class="modal-header">
+                <h2>Shopping Cart</h2>
+                <button class="close-btn" id="closeCart">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItemsContainer">
+                <!-- Cart items injected here -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotalValue">Rs. 0</span>
+                </div>
+                <button class="btn-checkout" id="btnCheckout" disabled>Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout / Payment Modal -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-content center-modal">
+            <div class="modal-header">
+                <h2>Secure Checkout</h2>
+                <button class="close-btn" id="closeCheckout">&times;</button>
+            </div>
+            <div class="checkout-body">
+                <div class="order-summary">
+                    <h3>Order Total: <span id="checkoutTotalValue">Rs. 0</span></h3>
+                </div>
+
+                <div class="checkout-form-group">
+                    <label
+                        style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; color: #555;">Delivery
+                        Information</label>
+                    <input type="text" id="checkoutName" placeholder="Full Name" required>
+                    <div id="checkoutAuthFields">
+                        <input type="email" id="checkoutEmail" placeholder="Email Address for Account" required>
+                        <input type="password" id="checkoutPassword" placeholder="Set/Enter Account Password" required>
+                    </div>
+                    <input type="tel" id="checkoutPhone" placeholder="Mobile Number" required>
+                    <textarea id="checkoutAddress" placeholder="Complete Delivery Address" required></textarea>
+                </div>
+
+                <div class="checkout-form-group"
+                    style="margin-top: 20px; padding: 15px; background: #f8f9fa; border: 1px dashed #007bff; border-radius: 8px;">
+                    <label
+                        style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; color: #333;">
+                        <i class="fa-solid fa-file-invoice-dollar"></i> Attach Payment Proof / Receipt
+                    </label>
+                    <p style="font-size: 0.75rem; color: #666; margin-bottom: 10px;">Upload a screenshot of your bank
+                        transfer or payment receipt.</p>
+                    <input type="file" id="paymentReceiptUpload" accept="image/*,.pdf" style="font-size: 0.8rem;">
+                    <div id="paymentUploadPreview" style="margin-top: 10px; display: none;">
+                        <img src="" id="receiptPreviewImg"
+                            style="max-width: 100%; border-radius: 4px; border: 1px solid #ddd;">
+                    </div>
+                </div>
+
+                <h3>Select Payment Method</h3>
+                <div class="payment-methods">
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="bank" checked>
+                        <div class="payment-option-content">
+                            <i class="fa-solid fa-building-columns"></i>
+                            <span>Bank Transfer</span>
+                        </div>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="easypaisa">
+                        <div class="payment-option-content">
+                            <i class="fa-solid fa-mobile-screen"></i>
+                            <span>EasyPaisa</span>
+                        </div>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="qr">
+                        <div class="payment-option-content">
+                            <i class="fa-solid fa-qrcode"></i>
+                            <span>Scan QR Code</span>
+                        </div>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="cod">
+                        <div class="payment-option-content">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                            <span>Cash on Delivery</span>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Payment Details Sections -->
+                <div class="payment-details active" id="details-bank">
+                    <h4>Bank Account Details</h4>
+                    <p><strong>Bank Name:</strong> Standard Chartered Bank</p>
+                    <p><strong>Account Title:</strong> Computer Point Tech</p>
+                    <p><strong>Account Number:</strong> 01234567890123</p>
+                    <p><strong>IBAN:</strong> PK12SCBL01234567890123</p>
+                    <div class="qr-container">
+                        <img src="C:/Users/Google Computers/.gemini/antigravity/brain/8fdf2308-f747-4a44-bcc3-9e3a8f3c5161/bank_qr_code_1772144575255.png"
+                            alt="Bank Payment QR Code">
+                    </div>
+                    <p class="text-muted text-small mt-2">Scan the QR code to transfer directly to the bank account, or
+                        use the IBAN. Save your receipt. Your order will be processed once payment is confirmed.</p>
+                </div>
+
+                <div class="payment-details" id="details-easypaisa">
+                    <h4>EasyPaisa Details</h4>
+                    <p><strong>Mobile Number:</strong> 0300-1234567</p>
+                    <p><strong>Account Title:</strong> Computer Point</p>
+                    <div class="qr-container">
+                        <img src="C:/Users/Google Computers/.gemini/antigravity/brain/8fdf2308-f747-4a44-bcc3-9e3a8f3c5161/easypaisa_qr_code_1772144589648.png"
+                            alt="EasyPaisa QR Code">
+                    </div>
+                    <p class="text-muted text-small mt-2">Scan this code using your EasyPaisa app or send payment
+                        directly to the number.</p>
+                </div>
+
+                <div class="payment-details" id="details-qr">
+                    <h4>Generic QR Transfer</h4>
+                    <div class="qr-container">
+                        <img src="C:/Users/Google Computers/.gemini/antigravity/brain/804a63cf-6a43-46a3-ab3d-68501d921406/payment_qr_code_1772143591703.png"
+                            alt="Generic Payment QR Code">
+                    </div>
+                    <p class="text-center mt-2">Scan this code using any supported banking or wallet app.</p>
+                </div>
+
+                <div class="payment-details" id="details-cod">
+                    <h4>Cash on Delivery (COD)</h4>
+                    <div style="text-align: center; padding: 20px;">
+                        <i class="fa-solid fa-truck-ramp-box"
+                            style="font-size: 3rem; color: #007bff; margin-bottom: 15px;"></i>
+                        <p style="font-weight: 600;">Pay with Cash at your Doorstep</p>
+                    </div>
+                    <p class="text-muted text-small mt-2">Please keep the exact amount ready for the delivery rider.
+                        Your order will be processed and you will pay only when you receive your items.</p>
+                </div>
+
+                <div class="payment-actions">
+                    <button class="btn-confirm-order" id="btnConfirmOrder">I Have Paid - Confirm Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Order Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content center-modal text-center" style="padding: 40px 20px;">
+            <i class="fa-solid fa-circle-check text-success" style="font-size: 4rem; margin-bottom: 20px;"></i>
+            <h2>Order Placed Successfully!</h2>
+            <p style="margin-top: 10px;">Thank you for shopping with Computer Point.</p>
+            <p style="margin-top: 5px;">Your order ID is: <strong id="orderIdDisplay">#CP1001</strong></p>
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 30px;">
+                <button class="btn-confirm-order" id="btnContinueShopping" style="flex: 1; margin: 0;">Continue
+                    Shopping</button>
+                <button class="btn-primary" id="btnTrackNow"
+                    style="flex: 1; background: #e41e26; border: none; padding: 12px; border-radius: 4px; color: white; cursor: pointer; font-weight: bold;">
+                    <i class="fa-solid fa-truck-fast"></i> Track Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Modal -->
+    <div class="modal-overlay" id="navModal">
+        <div class="modal-content center-modal" style="max-width: 450px;">
+            <div class="modal-header">
+                <h2>Navigation Guideline</h2>
+                <button class="close-btn" id="closeNavModal">&times;</button>
+            </div>
+            <div class="checkout-body">
+                <p style="margin-bottom: 20px; color: var(--color-text-muted); text-align: center;">Get convenient route
+                    directions (e.g., Bahawalpur to Lahore).</p>
+                <div class="checkout-form-group">
+                    <label
+                        style="font-weight: 600; font-size: 0.9rem; color: var(--color-primary); margin-bottom: 5px; display: block; text-align: left;">From
+                        (Origin)</label>
+                    <div style="position: relative; margin-bottom: 15px;">
+                        <input type="text" id="navFrom" placeholder="e.g., Bahawalpur" required autocomplete="off"
+                            style="margin-bottom: 0;">
+                        <ul id="navFromSuggestions" class="autocomplete-list"></ul>
+                    </div>
+
+                    <label
+                        style="font-weight: 600; font-size: 0.9rem; color: var(--color-primary); margin-bottom: 5px; display: block; text-align: left;">To
+                        (Destination)</label>
+                    <div style="position: relative;">
+                        <select id="navTo" required
+                            style="width: 100%; padding: 12px; border: 1px solid var(--color-border); border-radius: 4px; outline: none; margin-bottom: 0;">
+                            <option value="HGR+FPH Near K.M Trading, Ruwi, Muscat 112, Oman">1- HGR+FPH Near K.M
+                                Trading, Ruwi, Muscat 112, Oman</option>
+                            <option value="Huddersfield, Manchester, UK">2- Huddersfield, Manchester, UK</option>
+                            <option value="Lahore, Pakistan">3- Lahore, Pakistan</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn-confirm-order" id="btnGetDirections" style="margin-top: 20px;"><i
+                        class="fa-solid fa-map-location-dot"></i> Get Directions</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Currency Converter Modal -->
+    <div class="modal-overlay" id="currencyModal">
+        <div class="modal-content center-modal" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2>Currency Converter</h2>
+                <button class="close-btn" id="closeCurrencyModal">&times;</button>
+            </div>
+            <div class="checkout-body">
+                <p style="margin-bottom: 20px; color: var(--color-text-muted); text-align: center;">Convert amounts in
+                    real-time.</p>
+                <div class="checkout-form-group">
+                    <label
+                        style="font-weight: 600; font-size: 0.9rem; color: var(--color-primary); margin-bottom: 5px; display: block; text-align: left;">Amount</label>
+                    <input type="number" id="convAmount" value="1" min="0" style="margin-bottom: 15px;">
+
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                        <div style="flex: 1;">
+                            <label
+                                style="font-weight: 600; font-size: 0.9rem; color: var(--color-primary); margin-bottom: 5px; display: block; text-align: left;">From</label>
+                            <select id="convFrom" class="price-input"
+                                style="width: 100%; border: 1px solid var(--color-border); padding: 8px; border-radius: 4px; outline: none;">
+                                <option value="PKR">PKR (Rs.)</option>
+                                <option value="USD">USD ($)</option>
+                                <option value="EUR">EUR (€)</option>
+                                <option value="GBP">GBP (£)</option>
+                                <option value="AED">AED (د.إ)</option>
+                                <option value="JPY">JPY (¥)</option>
+                                <option value="AUD">AUD (A$)</option>
+                                <option value="CAD">CAD (C$)</option>
+                                <option value="CHF">CHF (CHF)</option>
+                                <option value="CNY">CNY (¥)</option>
+                                <option value="INR">INR (₹)</option>
+                                <option value="OMR">OMR (ر.ع.)</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; align-items: flex-end; padding-bottom: 5px;">
+                            <button id="convSwap"
+                                style="background: none; border: none; font-size: 1.2rem; color: #007bff; cursor: pointer; transition: transform 0.2s;"><i
+                                    class="fa-solid fa-right-left"></i></button>
+                        </div>
+                        <div style="flex: 1;">
+                            <label
+                                style="font-weight: 600; font-size: 0.9rem; color: var(--color-primary); margin-bottom: 5px; display: block; text-align: left;">To</label>
+                            <select id="convTo" class="price-input"
+                                style="width: 100%; border: 1px solid var(--color-border); padding: 8px; border-radius: 4px; outline: none;">
+                                <option value="PKR">PKR (Rs.)</option>
+                                <option value="USD">USD ($)</option>
+                                <option value="EUR">EUR (€)</option>
+                                <option value="GBP">GBP (£)</option>
+                                <option value="AED">AED (د.إ)</option>
+                                <option value="JPY">JPY (¥)</option>
+                                <option value="AUD">AUD (A$)</option>
+                                <option value="CAD">CAD (C$)</option>
+                                <option value="CHF">CHF (CHF)</option>
+                                <option value="CNY">CNY (¥)</option>
+                                <option value="INR">INR (₹)</option>
+                                <option value="OMR">OMR (ر.ع.)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    style="background-color: #f1f1f1; padding: 15px; border-radius: 6px; text-align: center; margin-top: 10px; border: 1px solid #cce5ff;">
+                    <span style="font-size: 0.9rem; color: var(--color-text-muted);">Converted Result:</span>
+                    <h3 id="convResult" style="color: #007bff; margin-top: 5px; font-size: 1.8rem;">0.00
+                    </h3>
+                </div>
+                <button id="btnSetGlobalCurrency" class="btn-confirm-order" style="margin-top: 15px; width: 100%;"><i
+                        class="fa-solid fa-globe"></i> Set As Store Currency</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Track Order Modal (Top Bar - Open to all) -->
+    <div class="modal-overlay" id="trackOrderModal">
+        <div class="modal-content center-modal" style="max-width: 450px;">
+            <div class="modal-header" style="background-color: var(--color-primary);">
+                <h2><i class="fa-solid fa-truck-fast" style="margin-right: 8px;"></i>Track Your Order</h2>
+                <button class="close-btn" id="closeTrackOrder">&times;</button>
+            </div>
+            <div class="checkout-body">
+                <p style="margin-bottom: 20px; color: var(--color-text-muted); text-align: center;">Enter your Tracking
+                    Number to view live status.</p>
+                <div class="checkout-form-group">
+                    <input type="text" id="trackOrderId" placeholder="Enter Order ID or Receipt # (e.g., #CP12345)"
+                        required
+                        style="width: 100%; padding: 12px; border: 1px solid var(--color-border); border-radius: 4px; font-size: 1rem;">
+                </div>
+                <button class="btn-confirm-order" id="btnTrackSubmit" style="margin-top: 20px; width: 100%;"><i
+                        class="fa-solid fa-magnifying-glass"></i> Track Status</button>
+
+                <div id="trackResultContainer"
+                    style="display: none; margin-top: 25px; padding: 15px; border: 1px solid var(--color-border); border-radius: 6px; background-color: #f8f9fa;">
+                    <h4
+                        style="color: var(--color-primary); margin-bottom: 15px; border-bottom: 1px solid #ddd; padding-bottom: 8px;">
+                        Tracking Result</h4>
+                    <div id="trackResultDetails"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Track Online Order Modal (Near Cart - Receipt Gen + Customer combined) -->
+    <div class="modal-overlay" id="cartTrackModal">
+        <div class="modal-content center-modal" style="max-width: 480px;">
+            <div class="modal-header" style="background-color: #e41e26;">
+                <h2><i class="fa-solid fa-truck-fast" style="margin-right: 8px;"></i>Track Online Order</h2>
+                <button class="close-btn" id="closeCartTrackModal">&times;</button>
+            </div>
+            <div class="checkout-body" id="cartTrackModalBody">
+                <!-- Dynamically populated by JS based on auth state -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-content center-modal" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2>Account Login</h2>
+                <div style="display:flex; gap:6px; align-items:center;">
+                    <button id="btnMinimizeLogin" title="Minimize"
+                        style="background:rgba(255,255,255,0.2); color:white; border:none; border-radius:4px; padding:4px 10px; cursor:pointer; font-size:1.1rem; line-height:1; transition:background 0.2s;"
+                        onmouseover="this.style.background='rgba(255,255,255,0.35)'"
+                        onmouseout="this.style.background='rgba(255,255,255,0.2)'">&#8722;</button>
+                    <button class="close-btn" id="closeLogin">&times;</button>
+                </div>
+            </div>
+            <div class="checkout-body">
+                <p style="margin-bottom: 20px; color: var(--color-text-muted); text-align: center;">Welcome back! Please
+                    enter your details.</p>
+                <div class="checkout-form-group">
+                    <input type="email" id="loginEmail" placeholder="Email Address" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+                <button class="btn-confirm-order" id="btnLoginSubmit" style="margin-top: 10px;">Sign In</button>
+                <p style="margin-top: 20px; text-align: center; font-size: 0.9rem;">
+                    Don't have an account? <a href="#" id="showSignUpLink"
+                        style="color: var(--color-primary); font-weight: bold;">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Receipt Admin Login Modal -->
+    <div class="modal-overlay" id="receiptAdminLoginModal">
+        <div class="modal-content center-modal" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2>Receipt User Login</h2>
+                <div style="display:flex; gap:6px; align-items:center;">
+                    <button id="btnMinimizeReceiptLogin" title="Minimize"
+                        style="background:rgba(255,255,255,0.2); color:white; border:none; border-radius:4px; padding:4px 10px; cursor:pointer; font-size:1.1rem; line-height:1; transition:background 0.2s;"
+                        onmouseover="this.style.background='rgba(255,255,255,0.35)'"
+                        onmouseout="this.style.background='rgba(255,255,255,0.2)'">&#8722;</button>
+                    <button class="close-btn" id="closeReceiptAdminLogin">&times;</button>
+                </div>
+            </div>
+            <div class="checkout-body">
+                <p style="margin-bottom: 20px; color: var(--color-text-muted); text-align: center;">Enter your
+                    credentials to access the Generator.</p>
+
+                <!-- Login Step 1: Email -->
+                <div id="receiptLoginStep1">
+                    <div class="checkout-form-group">
+                        <input type="email" id="receiptAdminEmail" placeholder="Email Address" required>
+                    </div>
+                    <button class="btn-confirm-order" id="btnReceiptLoginNext" style="margin-top: 10px;">Next <i
+                            class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Login Step 2: Password (Hidden initially) -->
+                <div id="receiptLoginStep2" style="display: none;">
+                    <div class="checkout-form-group">
+                        <input type="password" id="receiptAdminPassword" placeholder="Password" required>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <button id="btnReceiptLoginBack" class="btn-primary"
+                            style="flex: 1; background: #6c757d; border:none; padding: 10px; border-radius: 4px; color: white; cursor: pointer;"><i
+                                class="fa-solid fa-arrow-left"></i> Back</button>
+                        <button class="btn-confirm-order" id="btnReceiptAdminLoginSubmit" style="flex: 2;">Proceed Login
+                            <i class="fa-solid fa-right-to-bracket"></i></button>
+                    </div>
+                </div>
+
+                <p style="margin-top: 20px; text-align: center; font-size: 0.8rem; color: #888;">
+                    Secure access for authorized users only. No signup available.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div class="modal-overlay" id="signUpModal">
+        <div class="modal-content center-modal" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2>Create Account</h2>
+                <button class="close-btn" id="closeSignUp">&times;</button>
+            </div>
+            <div class="checkout-body">
+                <p style="margin-bottom: 20px; color: var(--color-text-muted); text-align: center;">Join us for a
+                    premium tech experience.</p>
+                <div class="checkout-form-group">
+                    <input type="text" id="signUpName" placeholder="Full Name" required>
+                    <input type="tel" id="signUpPhone" placeholder="Mobile Number" required>
+                    <input type="text" id="signUpAddress" placeholder="Complete Delivery Address" required>
+                    <input type="email" id="signUpEmail" placeholder="Email Address" required>
+                    <input type="password" id="signUpPassword" placeholder="Password" required>
+                </div>
+                <button class="btn-confirm-order" id="btnSignUpSubmit" style="margin-top: 10px;">Create Account</button>
+                <p style="margin-top: 20px; text-align: center; font-size: 0.9rem;">
+                    Already have an account? <a href="#" id="showLoginLink"
+                        style="color: var(--color-primary); font-weight: bold;">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Profile Modal (Order History) -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-content center-modal" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2>My Profile & Orders</h2>
+                <button class="close-btn" id="closeProfile">&times;</button>
+            </div>
+            <div class="checkout-body">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--color-border);">
+                    <div>
+                        <h3 id="profileName" style="color: var(--color-primary); margin-bottom: 5px;">User Name</h3>
+                        <p id="profileEmail" class="text-muted text-small">user@email.com</p>
+                        <div style="display: flex; gap: 10px; margin-top: 10px;">
+                            <button id="btnUniversalChangePassword"
+                                style="padding: 5px 10px; font-size: 0.8rem; background: #17a2b8; color: white; border: none; border-radius: 4px; cursor: pointer;">Change
+                                Password</button>
+                            <div id="adminControlsArea" style="display: none;">
+                                <button id="btnAdminCreateStaff"
+                                    style="padding: 5px 10px; font-size: 0.8rem; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">Create
+                                    Staff User</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn-checkout" id="btnContactSupport"
+                            style="padding: 8px 15px; font-size: 0.9rem; background-color: var(--color-accent); color: #000;">Contact
+                            Support</button>
+                        <button class="btn-checkout" id="btnLogout"
+                            style="padding: 8px 15px; font-size: 0.9rem;">Logout</button>
+                    </div>
+                </div>
+
+                <h4 style="margin-bottom: 15px;">Order History</h4>
+                <div id="orderHistoryContainer" style="max-height: 400px; overflow-y: auto;">
+                    <!-- Orders will be dynamically injected here -->
+                    <p class="text-muted text-center" style="padding: 20px 0;">No past orders found.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="receiptModal">
+        <div class="modal-content center-modal" style="max-width: 800px; width: 95%;">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-receipt"></i> Receipt Generator</h2>
+                <div class="modal-header-actions">
+                    <button id="btnManageReceiptStaff" class="btn-header-action"><i class="fa-solid fa-users-gear"></i>
+                        Staff</button>
+                    <button id="btnToggleReceiptHistory" class="btn-header-action"><i
+                            class="fa-solid fa-clock-rotate-left"></i> History</button>
+                    <button id="btnTrackOrders" class="btn-header-action"><i class="fa-solid fa-truck-fast"></i> Track
+                        Orders</button>
+                    <button id="btnOpenChangePassword" class="btn-header-action"><i class="fa-solid fa-key"></i>
+                        Pass</button>
+                    <button id="btnReceiptLogout" class="btn-header-logout"><i
+                            class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                </div>
+                <button class="close-btn" id="closeReceiptModal">&times;</button>
+            </div>
+
+            <div class="checkout-body" id="trackOrdersArea" style="display: none;"></div>
+
+            <div class="checkout-body" id="receiptHistoryArea" style="display: none;">
+                <h4 style="margin-bottom: 15px; border-bottom: 1px solid #ddd; padding-bottom: 5px;">Past Receipts</h4>
+                <div
+                    style="margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px; background: #f8f9fa; padding: 15px; border-radius: 4px; border: 1px solid #ddd;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <label for="salesFromDate"
+                            style="font-weight: bold; font-size: 0.9em; color: #333; min-width: 45px;">From:</label>
+                        <input type="date" id="salesFromDate"
+                            style="padding: 5px; border: 1px solid #ccc; border-radius: 4px; flex: 1;">
+                        <label for="salesToDate"
+                            style="font-weight: bold; font-size: 0.9em; color: #333; min-width: 30px;">To:</label>
+                        <input type="date" id="salesToDate"
+                            style="padding: 5px; border: 1px solid #ccc; border-radius: 4px; flex: 1;">
+                    </div>
+                    <button id="btnGenerateSalesSheet" class="btn-primary"
+                        style="width: 100%; border:none; padding: 10px; border-radius: 4px; color: white; background: #17a2b8; cursor: pointer; font-weight: bold;"><i
+                            class="fa-solid fa-file-invoice"></i> Show Sales Sheet</button>
+                </div>
+                <div id="receiptHistoryContainer">
+                    <p class="text-muted text-center" style="padding: 20px 0;">No past receipts found.</p>
+                </div>
+                <button class="btn-primary" id="btnBackToNewReceipt"
+                    style="width: 100%; margin-top: 15px; background: #6c757d; border:none; padding: 10px; border-radius: 4px; color: white;">Back
+                    to Generator</button>
+            </div>
+
+            <div class="checkout-body" id="receiptStaffArea" style="display: none;">
+                <h4 style="margin-bottom: 15px; border-bottom: 1px solid #ddd; padding-bottom: 5px;">Manage Receipt
+                    Staff</h4>
+                <div class="checkout-form-group"
+                    style="display: flex; flex-direction: row; gap: 10px; margin-bottom: 20px;">
+                    <input type="email" id="newStaffEmail" placeholder="Staff Email" style="flex: 1;">
+                    <input type="password" id="newStaffPassword" placeholder="Staff Password" style="flex: 1;">
+                    <button class="btn-primary" id="btnAddStaff"
+                        style="background: #28a745; border:none; padding: 10px 15px; border-radius: 4px; color: white;">Add</button>
+                </div>
+                <div id="receiptStaffListContainer"></div>
+                <button class="btn-primary" id="btnBackFromStaff"
+                    style="width: 100%; margin-top: 15px; background: #6c757d; border:none; padding: 10px; border-radius: 4px; color: white;">Back</button>
+            </div>
+
+            <div class="checkout-body" id="receiptFormArea">
+                <div id="receiptStep1">
+                    <h4 style="margin: 0 0 15px; border-bottom: 1px solid #ddd; padding-bottom: 5px;">Step 1: Customer
+                        Info</h4>
+                    <div class="checkout-form-group">
+                        <input type="text" id="receiptCustomerName" placeholder="Customer Name" required>
+                        <input type="text" id="receiptCustomerPhone" placeholder="Phone Number" required>
+                        <input type="email" id="receiptCustomerEmail" placeholder="Email (Optional)">
+                        <textarea id="receiptCustomerAddress" placeholder="Delivery Address"></textarea>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button class="btn-primary" id="btnReceiptBackToHistory"
+                            style="flex: 1; background: #6c757d; border:none; padding: 10px; border-radius: 4px; color: white;"><i
+                                class="fa-solid fa-clock-rotate-left"></i> History</button>
+                        <button class="btn-confirm-order" id="btnReceiptNextStep" style="flex: 2;">Next <i
+                                class="fa-solid fa-arrow-right"></i></button>
+                        <button class="btn-primary" id="btnReceiptNewStep1"
+                            style="flex: 1; background: #28a745; border:none; padding: 10px; border-radius: 4px; color: white;"><i
+                                class="fa-solid fa-plus"></i> New</button>
+                    </div>
+                </div>
+
+                <div id="receiptStep2" style="display: none;">
+                    <h4 style="margin: 0 0 10px; border-bottom: 1px solid #ddd; padding-bottom: 5px;">Step 2: Receipt
+                        Items</h4>
+                    <div id="receiptItemsContainer" style="margin-bottom: 15px; max-height: 300px; overflow-y: auto;">
+                    </div>
+
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                        <div style="position: relative; flex: 1;">
+                            <input type="text" id="receiptItemSearch" placeholder="Search product..."
+                                autocomplete="off">
+                            <ul id="receiptItemSuggestions" class="autocomplete-list"></ul>
+                        </div>
+                        <button class="btn-primary" id="btnConfirmSearchItem"
+                            style="background: #28a745; border:none; padding: 8px 12px; border-radius: 4px; color: white;"><i
+                                class="fa-solid fa-plus"></i> Add</button>
+                        <button class="btn-primary" id="btnAddReceiptItem"
+                            style="background: #6c757d; border:none; padding: 8px 12px; border-radius: 4px; color: white;">+
+                            Custom</button>
+                    </div>
+
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <span>Discount:</span>
+                        <input type="number" id="receiptDiscount" value="0" style="width: 100px; text-align: right;">
+                    </div>
+                    <div
+                        style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold; margin-bottom: 20px; background: #f8f9fa; padding: 10px;">
+                        <span>Net Total:</span>
+                        <span id="receiptTotalAmount" style="color: var(--color-primary);">Rs. 0</span>
+                    </div>
+
+                    <div style="display: flex; gap: 10px;">
+                        <button id="btnReceiptBackStep" class="btn-primary"
+                            style="flex: 1; background: #6c757d; border:none; color: white; border-radius: 4px;"><i
+                                class="fa-solid fa-arrow-left"></i> Back</button>
+                        <button class="btn-confirm-order" id="btnGenerateReceiptPreview" style="flex: 2;">Generate
+                            Preview</button>
+                        <button id="btnReceiptNewStep2" class="btn-primary"
+                            style="flex: 1; background: #28a745; border:none; color: white; border-radius: 4px;"><i
+                                class="fa-solid fa-plus"></i> New</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-body" id="receiptPreviewArea" style="display: none;">
+                <div id="printReceiptArea"
+                    style="background: white; padding: 20px; border: 1px solid #ddd; margin-bottom: 20px; color: black; font-family: monospace;">
+                </div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn-primary" id="btnPrintReceipt"
+                        style="flex: 1; background: #007bff; border:none; padding: 12px; border-radius: 4px; color: white; font-weight: bold;"><i
+                            class="fa-solid fa-print"></i> Print</button>
+                    <button class="btn-primary" id="btnWhatsappReceipt"
+                        style="flex: 1; background: #25D366; border:none; padding: 12px; border-radius: 4px; color: white; font-weight: bold;"><i
+                            class="fa-brands fa-whatsapp"></i> WhatsApp</button>
+                    <button class="btn-primary" id="btnEmailReceipt"
+                        style="flex: 1; background: #EA4335; border:none; padding: 12px; border-radius: 4px; color: white; font-weight: bold;"><i
+                            class="fa-solid fa-envelope"></i> Email</button>
+                    <button class="btn-confirm-order" id="btnNewReceipt"
+                        style="flex: 1; background: #28a745; border:none; padding: 12px; border-radius: 4px; color: white; font-weight: bold;"><i
+                            class="fa-solid fa-plus-circle"></i> New</button>
+                </div>
+                <button class="btn-primary" id="btnBackToReceiptForm"
+                    style="width: 100%; margin-top: 10px; background: #6c757d; border:none; padding: 10px; border-radius: 4px; color: white;">Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Quick View Modal -->
+    <div class="modal-overlay" id="quickViewModal">
+        <div class="modal-content center-modal quick-view-content">
+            <button class="close-btn" id="closeQuickView" style="color: #333; font-size: 2rem;">&times;</button>
+            <div class="quick-view-body">
+                <div class="quick-view-image">
+                    <img id="qvImage" src="" alt="Product">
+                </div>
+                <div class="quick-view-info">
+                    <span class="product-badge" id="qvBadge"
+                        style="position: static; margin-bottom: 10px; display: inline-block;">New</span>
+                    <h2 id="qvTitle" style="color: var(--color-primary); margin-bottom: 15px;">Product Title</h2>
+                    <div class="qv-price" id="qvPrice"
+                        style="font-size: 2rem; color: #d90000; font-weight: 800; margin-bottom: 20px;">Rs. 0</div>
+                    <p id="qvDescription" style="color: #555; margin-bottom: 25px; line-height: 1.6;">Precision
+                        engineered hardware curated for top-tier performance. Part of our professional hardware
+                        collection.</p>
+                    <div class="qv-meta" style="margin-bottom: 25px; font-size: 0.9rem; color: #777;">
+                        <p><strong>Brand:</strong> <span id="qvBrand" style="color: #333;">Apple</span></p>
+                        <p><strong>Category:</strong> <span id="qvCategory" style="color: #333;">Laptops</span></p>
+                    </div>
+                    <div class="qv-actions" style="display: flex; gap: 15px; align-items: center;">
+                        <div class="qty-selector"
+                            style="display: flex; align-items: center; border: 1px solid #ddd; border-radius: 6px; overflow: hidden; background: #fff;">
+                            <button id="qvDec"
+                                style="padding: 10px 15px; border: none; background: #eee; cursor: pointer; font-weight: bold;">-</button>
+                            <input type="number" id="qvQty" value="1" min="1"
+                                style="width: 50px; text-align: center; border: none; font-weight: bold; -webkit-appearance: textfield; -moz-appearance: textfield; appearance: textfield;">
+                            <button id="qvInc"
+                                style="padding: 10px 15px; border: none; background: #eee; cursor: pointer; font-weight: bold;">+</button>
+                        </div>
+                        <button class="btn-add-cart" id="qvAddToCartBtn"
+                            style="flex: 1; margin-top: 0; padding: 15px;">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal-overlay" id="changePasswordModal">
+        <div class="modal-content center-modal" style="width: 400px; max-width: 90vw;">
+            <div class="modal-header">
+                <h2 style="color: white;"><i class="fa-solid fa-key"></i> Pass Change</h2>
+                <button class="close-btn" id="closeChangePassword">&times;</button>
+            </div>
+            <div class="checkout-body" style="padding: 20px;">
+                <div class="checkout-form-group">
+                    <input type="password" id="oldPassword" placeholder="Current Password" required
+                        style="margin-bottom: 12px; padding: 12px; width: 100%; border: 1px solid var(--color-border); border-radius: 6px;">
+                    <input type="password" id="newPassword" placeholder="New Password" required
+                        style="margin-bottom: 12px; padding: 12px; width: 100%; border: 1px solid var(--color-border); border-radius: 6px;">
+                    <input type="password" id="confirmNewPassword" placeholder="Confirm New Password" required
+                        style="margin-bottom: 20px; padding: 12px; width: 100%; border: 1px solid var(--color-border); border-radius: 6px;">
+                    <button class="btn-confirm-order" id="btnSubmitChangePassword"
+                        style="width: 100%; padding: 12px; font-weight: bold;">Update Password</button>
+                    <p id="passwordChangeError"
+                        style="color: #d93025; font-size: 0.85em; margin-top: 10px; display: none; text-align: center;">
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Online Orders Admin Dashboard Modal -->
+    <div class="modal-overlay" id="onlineOrdersAdminModal">
+        <div class="modal-content center-modal" style="max-width: 800px; width: 95%;">
+            <div class="modal-header" style="background-color: #e41e26;">
+                <h2><i class="fa-solid fa-cart-flatbed-suitcases"></i> Online Shoppers List</h2>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <button id="btnOnlineOrdersLogout"
+                        style="background: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 5px 12px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: bold; transition: 0.3s;">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </button>
+                    <button id="btnRefreshOnlineOrders"
+                        style="background: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 5px 12px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: bold; transition: 0.3s;">
+                        <i class="fa-solid fa-sync"></i> Refresh
+                    </button>
+                    <button class="close-btn" id="closeOnlineOrdersAdmin"
+                        style="position: static; padding: 0; margin-left: 5px;">&times;</button>
+                </div>
+            </div>
+            <div class="checkout-body">
+                <div id="onlineOrdersListContainer" class="receipt-history-container"
+                    style="max-height: 70vh; overflow-y: auto;">
+                    <!-- Online orders will be rendered here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Minimized Customer Login Pill (bottom-left) -->
+    <div id="loginMinimizedPill"
+        style="display:none; position:fixed; bottom:24px; left:24px; z-index:9000; background:linear-gradient(135deg,#003366,#004d99); color:white; border-radius:30px; padding:10px 20px; align-items:center; gap:12px; box-shadow:0 6px 24px rgba(0,0,0,0.3); cursor:default; font-weight:600; font-size:0.9rem; animation: pillPop 0.3s ease;">
+        <i class="fa-solid fa-user"></i>
+        <span>Customer Login</span>
+        <button id="btnRestoreLogin"
+            style="background:rgba(255,255,255,0.25); color:white; border:none; border-radius:20px; padding:5px 14px; cursor:pointer; font-weight:700; font-size:0.82rem; transition:background 0.2s;"
+            onmouseover="this.style.background='rgba(255,255,255,0.45)'"
+            onmouseout="this.style.background='rgba(255,255,255,0.25)'">&uarr; Open</button>
+    </div>
+
+    <!-- Minimized Receipt Login Pill (bottom-right) -->
+    <div id="receiptLoginMinimizedPill"
+        style="display:none; position:fixed; bottom:24px; right:24px; z-index:9000; background:linear-gradient(135deg,#e41e26,#003366); color:white; border-radius:30px; padding:10px 20px; align-items:center; gap:12px; box-shadow:0 6px 24px rgba(0,0,0,0.3); cursor:default; font-weight:600; font-size:0.9rem; animation: pillPop 0.3s ease;">
+        <i class="fa-solid fa-right-to-bracket"></i>
+        <span>Receipt Login</span>
+        <button id="btnRestoreReceiptLogin"
+            style="background:rgba(255,255,255,0.25); color:white; border:none; border-radius:20px; padding:5px 14px; cursor:pointer; font-weight:700; font-size:0.82rem; transition:background 0.2s;"
+            onmouseover="this.style.background='rgba(255,255,255,0.45)'"
+            onmouseout="this.style.background='rgba(255,255,255,0.25)'">&uarr; Open</button>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <div class="mobile-menu-drawer" id="mobileMenuDrawer">
+        <div class="mobile-menu-header">
+            <div class="mobile-logo">
+                <img src="logo.png" alt="Computer Point Logo">
+            </div>
+            <button class="close-mobile-menu" id="closeMobileMenu">&times;</button>
+        </div>
+        <div class="mobile-menu-content">
+            <div class="mobile-nav-links" id="mobileNavLinks">
+                <!-- Links will be cloned here via JS -->
+            </div>
+            <div class="mobile-top-links" id="mobileTopLinks">
+                <!-- Top bar links will be cloned here via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
