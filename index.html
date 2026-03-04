@@ -8,6 +8,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="shortcut icon" type="image/png" href="favicon.png">
 
     <!-- Google Maps Places API (Replace YOUR_API_KEY with actual key for prod) -->
     <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places"></script>
@@ -20,6 +22,75 @@
     <!-- Custom Cursor -->
     <div class="cursor-dot" id="cursorDot"></div>
     <div class="cursor-outline" id="cursorOutline"></div>
+
+    <!-- Free Delivery Banner -->
+    <div id="deliveryBanner"
+        style="background: linear-gradient(90deg, #006400 0%, #007bff 50%, #006400 100%); background-size: 200% auto; animation: deliveryBannerShift 4s linear infinite; color: #fff; padding: 8px 0; overflow: hidden; position: relative; z-index: 1100; box-shadow: 0 2px 8px rgba(0,100,0,0.4);">
+        <style>
+            @keyframes deliveryBannerShift {
+                0% {
+                    background-position: 0% center;
+                }
+
+                100% {
+                    background-position: 200% center;
+                }
+            }
+
+            @keyframes marqueeScroll {
+                0% {
+                    transform: translateX(100vw);
+                }
+
+                100% {
+                    transform: translateX(-100%);
+                }
+            }
+
+            .delivery-marquee {
+                display: flex;
+                align-items: center;
+                gap: 60px;
+                white-space: nowrap;
+                animation: marqueeScroll 22s linear infinite;
+                font-size: 0.88rem;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+                text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+            }
+
+            .delivery-marquee span {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .delivery-marquee .d-sep {
+                color: rgba(255, 255, 255, 0.5);
+                font-size: 1.3rem;
+                font-weight: 300;
+            }
+        </style>
+        <div class="delivery-marquee">
+            <span><i class="fa-solid fa-truck-fast" style="font-size:1rem; color:#aaff80;"></i> 🎉 FREE DELIVERY within
+                <strong>Muscat</strong> — No Minimum Order!</span>
+            <span class="d-sep">|</span>
+            <span><i class="fa-solid fa-globe" style="font-size:1rem; color:#80d4ff;"></i> 🚚 FREE Delivery <strong>All
+                    Over Oman</strong> on All Items &amp; Products!</span>
+            <span class="d-sep">|</span>
+            <span><i class="fa-solid fa-tag" style="font-size:1rem; color:#ffd700;"></i> Shop Now &amp; Enjoy
+                <strong>Zero Delivery Charges</strong> Anywhere in Oman!</span>
+            <span class="d-sep">|</span>
+            <span><i class="fa-solid fa-truck-fast" style="font-size:1rem; color:#aaff80;"></i> 🎉 FREE DELIVERY within
+                <strong>Muscat</strong> — No Minimum Order!</span>
+            <span class="d-sep">|</span>
+            <span><i class="fa-solid fa-globe" style="font-size:1rem; color:#80d4ff;"></i> 🚚 FREE Delivery <strong>All
+                    Over Oman</strong> on All Items &amp; Products!</span>
+            <span class="d-sep">|</span>
+            <span><i class="fa-solid fa-tag" style="font-size:1rem; color:#ffd700;"></i> Shop Now &amp; Enjoy
+                <strong>Zero Delivery Charges</strong> Anywhere in Oman!</span>
+        </div>
+    </div>
 
     <!-- Top Bar -->
     <div class="top-bar">
@@ -225,8 +296,14 @@
                 <ul>
                     <li><a href="#">About Us</a></li>
                     <li><a href="#">Delivery Information</a></li>
+                    <li style="margin-top: 8px; list-style: none;">
+                        <span
+                            style="display:inline-flex; align-items:center; gap:6px; background: linear-gradient(90deg,#006400,#28a745); color:#fff; padding: 4px 10px; border-radius: 20px; font-size:0.8rem; font-weight:700; box-shadow:0 2px 6px rgba(0,100,0,0.35);">
+                            <i class="fa-solid fa-truck-fast"></i> FREE Delivery — Muscat &amp; All Over Oman
+                        </span>
+                    </li>
                     <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Terms &amp; Conditions</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -306,6 +383,15 @@
                     <label
                         style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; color: #555;">Delivery
                         Information</label>
+                    <div
+                        style="background: linear-gradient(90deg,#006400,#28a745); color:#fff; border-radius:8px; padding:10px 15px; margin-bottom:12px; display:flex; align-items:center; gap:10px; font-weight:700; font-size:0.85rem; box-shadow:0 3px 10px rgba(0,100,0,0.4);">
+                        <i class="fa-solid fa-truck-fast" style="font-size:1.3rem;"></i>
+                        <div>
+                            <div>🎉 FREE Delivery within <u>Muscat</u> — No Extra Charges!</div>
+                            <div style="font-weight:500; font-size:0.8rem; opacity:0.9; margin-top:2px;">🌍 Also FREE
+                                all over <u>Oman</u> on all items &amp; products.</div>
+                        </div>
+                    </div>
                     <input type="text" id="checkoutName" placeholder="Full Name" required>
                     <div id="checkoutAuthFields">
                         <input type="email" id="checkoutEmail" placeholder="Email Address for Account" required>

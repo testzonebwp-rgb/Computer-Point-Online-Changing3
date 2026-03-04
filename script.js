@@ -641,20 +641,13 @@ if (!Array.isArray(users)) {
 const cursorDot = document.getElementById('cursorDot');
 const cursorOutline = document.getElementById('cursorOutline');
 
-// Initialize Custom Cursor — rAF ensures max 1 DOM write per screen frame (true 60fps)
-let _cursorX = 0, _cursorY = 0, _cursorPending = false;
+// Initialize Custom Cursor — direct update on every mousemove for zero-delay response
 document.addEventListener('mousemove', (e) => {
-    _cursorX = e.clientX;
-    _cursorY = e.clientY;
-    if (!_cursorPending) {
-        _cursorPending = true;
-        requestAnimationFrame(() => {
-            // Pre-computed offsets (dot=8px half=4, outline=40px half=20) — zero calc(), zero reflow
-            cursorDot.style.transform = `translate(${_cursorX - 4}px, ${_cursorY - 4}px)`;
-            cursorOutline.style.transform = `translate(${_cursorX - 20}px, ${_cursorY - 20}px)`;
-            _cursorPending = false;
-        });
-    }
+    const cx = e.clientX;
+    const cy = e.clientY;
+    // Update both cursor elements immediately — no rAF delay
+    cursorDot.style.transform = `translate(${cx - 4}px, ${cy - 4}px)`;
+    cursorOutline.style.transform = `translate(${cx - 20}px, ${cy - 20}px)`;
 });
 
 // Cursor Hover Effects
@@ -3563,6 +3556,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     <td style="padding: 5px 8px; text-align: right; color: #d90000; font-weight: 600;">-${formatPrice(discount)}</td>
                 </tr>
                 ` : ''}
+                <tr>
+                    <td colspan="3" style="padding: 5px 8px; text-align: right; color: #28a745; font-size: 0.9rem; font-weight: 600;">🚚 Free Delivery:</td>
+                    <td style="padding: 5px 8px; text-align: right; color: #28a745; font-weight: 700;">FREE</td>
+                </tr>
                 <tr>
                     <td colspan="3" style="padding: 10px 8px; text-align: right; font-weight: 800; font-size: 1.2rem; color: #000;">Net Amount:</td>
                     <td style="padding: 10px 8px; text-align: right; font-weight: 800; font-size: 1.2rem; color: #d90000; border-top: 2px solid #000;">

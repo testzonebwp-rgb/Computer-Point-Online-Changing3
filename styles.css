@@ -178,7 +178,7 @@ body.bg-theme-6 {
     z-index: 9998;
     will-change: transform;
     transform: translate(-50%, -50%);
-    transition: width 0.15s, height 0.15s, border-color 0.15s, background-color 0.15s;
+    /* Removed transition so cursor ring follows mouse instantly (no lag) */
 }
 
 /* Cursor Hover states on interactive elements */
